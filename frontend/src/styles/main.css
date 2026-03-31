@@ -1,0 +1,188 @@
+/* ===== Agentic Agenda — Global Styles ===== */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ===== CSS Variables ===== */
+:root {
+  --color-bg: #f7f6f3;
+  --color-surface: #ffffff;
+  --color-surface-2: #f0ede8;
+  --color-border: #e8e4dd;
+  --color-text: #1a1814;
+  --color-text-secondary: #7a7570;
+  --color-accent: #d4621a;
+  --color-accent-hover: #b8511a;
+  --color-accent-light: #fdf0e8;
+  --color-low: #5da85d;
+  --color-medium: #d4a017;
+  --color-high: #d4621a;
+  --color-done: #9da5ae;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 4px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --sidebar-width: 240px;
+  --transition: 0.2s ease;
+}
+
+/* Dark mode */
+.dark {
+  --color-bg: #141210;
+  --color-surface: #1e1c19;
+  --color-surface-2: #272421;
+  --color-border: #302d29;
+  --color-text: #f0ede8;
+  --color-text-secondary: #8a837a;
+  --color-accent: #e8743a;
+  --color-accent-hover: #f08050;
+  --color-accent-light: #2a1a10;
+  --shadow: 0 1px 4px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+}
+
+/* ===== Reset ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 15px; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background var(--transition), color var(--transition);
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ===== App Layout ===== */
+.app-wrapper {
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 32px;
+  margin-left: var(--sidebar-width);
+  transition: margin-left var(--transition);
+}
+
+.main-content.sidebar-collapsed {
+  margin-left: 64px;
+}
+
+/* ===== Typography ===== */
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin-bottom: 24px;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: 10px;
+}
+
+/* ===== Card ===== */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+/* ===== Priority Badge ===== */
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+.priority-badge.low  { background: #e8f5e8; color: var(--color-low); }
+.priority-badge.medium { background: #fdf6e0; color: var(--color-medium); }
+.priority-badge.high { background: #fdf0e8; color: var(--color-high); }
+.dark .priority-badge.low { background: #1a2e1a; }
+.dark .priority-badge.medium { background: #2a2010; }
+.dark .priority-badge.high { background: #2a1510; }
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-secondary); }
+
+/* ===== Element Plus Overrides ===== */
+.el-button--primary {
+  --el-button-bg-color: var(--color-accent) !important;
+  --el-button-border-color: var(--color-accent) !important;
+  --el-button-hover-bg-color: var(--color-accent-hover) !important;
+  --el-button-hover-border-color: var(--color-accent-hover) !important;
+}
+
+.el-input__wrapper,
+.el-textarea__inner {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+  box-shadow: none !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.el-input__wrapper:hover,
+.el-textarea__inner:hover {
+  border-color: var(--color-accent) !important;
+}
+
+.el-dialog {
+  background: var(--color-surface) !important;
+  border-radius: var(--radius) !important;
+  border: 1px solid var(--color-border) !important;
+}
+
+.el-select__wrapper {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+  box-shadow: none !important;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.3s ease both;
+}
+
+/* staggered list items */
+.todo-list-enter-active { transition: all 0.25s ease; }
+.todo-list-leave-active { transition: all 0.2s ease; }
+.todo-list-enter-from  { opacity: 0; transform: translateY(-8px); }
+.todo-list-leave-to   { opacity: 0; transform: translateX(20px); }
+.todo-list-move       { transition: transform 0.25s ease; }
